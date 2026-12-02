@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Order Book Trading Dashboard</title><link rel="stylesheet" href="theme.css"></head><body>
+<header><h1>Order Book Trading Dashboard</h1><span class="sub">Simulated market · price-time matching engine running in your browser</span><span class="badge" id="src">local sim</span></header>
+<main>
+ <div class="panel"><div class="row"><b id="sym">DEMO</b><span id="last" style="font-size:22px">-</span><span id="chg" class="mut"></span><span class="mut">bid <b id="bid">-</b> / ask <b id="ask">-</b></span>
+  <span style="flex:1"></span><button class="sec" id="pause">Pause</button></div></div>
+ <div class="cols"><div class="panel"><h2>Price (candles)</h2><canvas id="chart" width="900" height="320" style="width:100%;height:320px"></canvas></div>
+  <div class="panel"><h2>Order book</h2><table id="book"><thead><tr><th>Price</th><th>Size</th><th>Depth</th></tr></thead><tbody></tbody></table></div></div>
+ <div class="cols2"><div class="panel"><h2>Place order (paper)</h2>
+  <div class="row"><select id="side"><option>buy</option><option>sell</option></select><select id="type"><option>limit</option><option>market</option></select>
+  <input id="price" type="number" step="0.05" placeholder="price" style="width:100px"><input id="qty" type="number" value="10" style="width:80px"><button id="go">Submit</button></div>
+  <p id="msg" class="mut"></p><table><tr><td>Cash</td><td id="cash"></td></tr><tr><td>Position</td><td id="pos"></td></tr><tr><td>Avg cost</td><td id="avg"></td></tr><tr><td>Realised P&amp;L</td><td id="rpl"></td></tr><tr><td>Unrealised P&amp;L</td><td id="upl"></td></tr></table>
+  <h2 style="margin-top:12px">My open orders</h2><table id="mine"><tbody></tbody></table></div>
+  <div class="panel"><h2>Trade tape</h2><table id="tape"><thead><tr><th>Price</th><th>Qty</th><th>Side</th></tr></thead><tbody></tbody></table></div></div>
+ <p class="mut">Prices are simulated (seeded random walk), not real market data. Source: <a href="https://github.com/princ09/order-book-trading-dashboard">github.com/princ09/order-book-trading-dashboard</a>. Add <code>?ws=ws://localhost:8080</code> to use the Node WebSocket feed.</p>
+</main><script type="module" src="app.js"></script></body></html>
